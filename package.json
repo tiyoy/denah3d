@@ -1,0 +1,29 @@
+{
+  "name": "denah3d",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Rancang denah rumah 2D/3D di browser: ukuran asli, perabot, PDF gambar kerja, ekspor ke Blender.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "fixtures": "vite-node scripts/export-fixtures.ts",
+    "mcp": "node mcp/server.mjs"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@types/node": "18.19.64",
+    "@types/three": "0.170.0",
+    "typescript": "5.6.3",
+    "vite": "5.4.11",
+    "vitest": "2.1.8",
+    "ws": "8.23.4",
+    "zod": "4.6.7"
+  }
+}

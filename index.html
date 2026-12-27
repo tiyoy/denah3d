@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id" class="booting">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2f6fde" />
+    <meta
+      name="description"
+      content="Denah 3D: rancang denah rumah dengan ukuran asli, lihat 3D, cetak gambar kerja PDF untuk tukang, ekspor ke Blender. Gratis, langsung di browser. / Design house plans to real dimensions, view them in 3D, print working drawings, export to Blender."
+    />
+    <title>Denah 3D — rancang rumah 2D & 3D di browser</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f6fde'/%3E%3Cpath d='M7 25V12l9-6 9 6v13h-7v-7h-4v7z' fill='white'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/landing/landing.css" />
+    <style>
+      html { background: #fbfaf7; }
+      html.booting body { margin: 0; min-height: 100%; overflow: hidden; }
+      html.booting #home { visibility: hidden; }
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fbfaf7;
+        color: #1d1d1f;
+        font: 600 15px/1.2 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        opacity: 1;
+        transition: opacity 0.22s ease, visibility 0.22s ease;
+      }
+      #boot .boot-in { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+      #boot .boot-logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        background: #2f6fde;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 10px 28px rgba(47, 111, 222, 0.28);
+      }
+      #boot .boot-name { letter-spacing: -0.01em; font-size: 17px; font-weight: 700; }
+      #boot .boot-sub { color: #62626a; font-weight: 500; font-size: 13px; }
+      #boot .boot-bar { width: 160px; height: 4px; border-radius: 99px; background: rgba(0, 0, 0, 0.08); overflow: hidden; }
+      #boot .boot-bar i { display: block; width: 40%; height: 100%; border-radius: 99px; background: #2f6fde; animation: boot-slide 1.1s ease-in-out infinite; }
+      html:not(.booting) #boot { opacity: 0; visibility: hidden; pointer-events: none; }
+      @keyframes boot-slide {
+        0% { transform: translateX(-110%); }
+        100% { transform: translateX(350%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot .boot-bar i { animation: none; width: 100%; }
+      }
+    </style>
+    <noscript>
+      <style>
+        html.booting #home { visibility: visible; }
+        #boot { display: none; }
+      </style>
+    </noscript>
+    <script>
+      // Pengaman: bila modul gagal dimuat, jangan biarkan halaman tertutup splash selamanya.
+      setTimeout(function () {
+        document.documentElement.classList.remove('booting');
+      }, 10000);
+    </script>
+  </head>
+  <body>
+    <div id="boot" role="status" aria-live="polite">
+      <div class="boot-in">
+        <div class="boot-logo">
+          <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 25V12l9-6 9 6v13h-7v-7h-4v7z" fill="#ffffff" /></svg>
+        </div>
+        <div class="boot-name">Denah 3D</div>
+        <div class="boot-sub">Menyiapkan halaman…</div>
+        <div class="boot-bar"><i></i></div>
+      </div>
+    </div>
+    <div id="home"></div>
+    <script type="module" src="/src/landing/landing.ts"></script>
+  </body>
+</html>
